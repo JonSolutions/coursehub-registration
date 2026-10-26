@@ -1,0 +1,41 @@
+schema_version = "1.1"
+
+[task]
+name = "coursehub/registration-logic-defects"
+description = "CourseHub is a university course registration app whose credit-limit and tuition logic don't actually hold up. A student whose enrollment would bring her total credits to exactly the 18-credit maximum is rejected, because the comparison used should treat reaching the limit exactly as valid, not as exceeding it. A dropped course's credits keep counting toward the student's total instead of being excluded once the course is dropped, and separately, a 5-credit course priced at $19.99 per credit drops a cent because the cent conversion uses Math.floor instead of proper rounding, and floating-point representation can land just under the intended integer. Deleting a course silently does nothing because the route compares a string ID against a numeric one, enrolling in a course through the UI doesn't refresh the credit tracker until the page is manually reloaded even though the enrollment succeeds on the backend, rapidly double-clicking \"Enroll\" logs the same enrollment twice, and the course catalog overflows off-screen horizontally instead of wrapping onto new rows because the grid container is missing its flex-wrap rule."
+authors = [{ name = "Morgan Ellis" }]
+keywords = ["react", "express", "registration", "full-stack", "boundary-condition", "floating-point", "layout", "race-condition"]
+
+[metadata]
+category = "bug-fix"
+task_family = "full-stack-defect-bundle"
+source_repo = "coursehub"
+base_commit = "64a11a9b4543d887909eeac9cac20d56adbdad91"
+fail_to_pass_count = 7
+pass_to_pass_count = 2
+skipped_meta_files = []
+
+[verifier]
+timeout_sec = 600.0
+user = "root"
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+user = "root"
+
+[solution]
+
+[solution.env]
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+gpu_types = []
+allow_internet = true
+
+[environment.env]
